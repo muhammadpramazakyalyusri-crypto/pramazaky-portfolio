@@ -1,0 +1,3444 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pramazaky — Designer &amp; Web Developer</title>
+  <meta name="description" content="Portofolio Pramazaky, designer dan web developer berusia 15 tahun. Creating Digital Experiences That Stand Out." />
+
+  <!-- Google Fonts: Anton (Ultra-bold condensed display), Yellowtail (Golden brush script), Plus Jakarta Sans (Clean body), Space Mono (Editorial labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Mono:wght@400;700&family=Yellowtail&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS — Editorial Crumpled Paper Portfolio Theme
+       ===================================================================== */
+    :root {
+      --bg-base: #090909;
+      --bg-elevated: #141414;
+      --bg-card: rgba(18, 18, 18, 0.88);
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --fg: #f4f4f0;
+      --fg-muted: #b8b8b0;
+      --fg-dim: #7f7f78;
+      --paper: #f1f0ec;
+      --ink: #121212;
+      --ink-muted: #4a4a45;
+      --amber: #f5a623;
+      --amber-bright: #ffc04d;
+      --amber-glow: rgba(245, 166, 35, 0.24);
+
+      --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+      --font-script: 'Yellowtail', 'Brush Script MT', cursive;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      --container: 1180px;
+      --nav-h: 72px;
+
+      /* Embedded local textures */
+      --tex-dark-paper: url("assets/dark_paper.jpg");
+      --tex-white-paper: url("assets/white_paper.jpg");
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--bg-base);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 80% 55% at 50% 0%, rgba(245, 166, 35, 0.08), transparent 65%),
+        var(--tex-dark-paper);
+      background-repeat: no-repeat, repeat;
+      background-size: 100% 100%, 540px 540px;
+      background-attachment: scroll, fixed;
+      overflow-x: clip;
+      line-height: 1.65;
+    }
+
+    /* Subtle dark vignette overlay for crisp contrast over crumpled paper */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(9, 9, 9, 0.16) 0%, rgba(5, 5, 5, 0.62) 100%);
+    }
+
+    /* Interactive cursor light on desktop */
+    .cursor-glow {
+      position: fixed;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(245, 166, 35, 0.09) 0%, rgba(255, 255, 255, 0.03) 35%, transparent 68%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      mix-blend-mode: screen;
+    }
+    body.pointer-active .cursor-glow { opacity: 1; }
+
+    /* Top reading progress bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--amber), var(--amber-bright), #fff2cf);
+      z-index: 100;
+      box-shadow: 0 0 12px rgba(245, 166, 35, 0.7);
+      transition: width 0.08s linear;
+    }
+
+    /* Selection color */
+    ::selection {
+      background: var(--amber);
+      color: #090909;
+    }
+
+    /* Utility container */
+    .container {
+      width: min(100% - 2.5rem, var(--container));
+      margin-inline: auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Typography Helpers */
+    .display-title {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: 0.015em;
+      line-height: 0.9;
+      color: var(--fg);
+      user-select: none;
+    }
+
+    .script-overlay {
+      font-family: var(--font-script);
+      font-weight: 400;
+      color: var(--amber-bright);
+      line-height: 1.05;
+      text-shadow:
+        0 2px 0 rgba(9, 9, 9, 0.92),
+        0 -2px 0 rgba(9, 9, 9, 0.72),
+        2px 0 0 rgba(9, 9, 9, 0.82),
+        -2px 0 0 rgba(9, 9, 9, 0.82),
+        0 6px 20px rgba(0, 0, 0, 0.9),
+        0 0 28px rgba(245, 166, 35, 0.28);
+      display: inline-block;
+      transform: rotate(-4deg);
+      pointer-events: none;
+    }
+
+    .heading-lockup {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .heading-lockup--left {
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .heading-lockup .display-title {
+      font-size: clamp(3rem, 7.6vw, 6.2rem);
+    }
+
+    .heading-lockup .script-overlay {
+      font-size: clamp(2rem, 4.6vw, 3.8rem);
+      margin-top: -0.3em;
+      position: relative;
+      z-index: 3;
+    }
+
+    .micro-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+    }
+
+    /* =====================================================================
+       NAVIGATION — Editorial slide header morphing into glass sticky bar
+       ===================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 80;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      transition: background 0.35s var(--ease-out-expo), border-color 0.35s ease, backdrop-filter 0.35s ease, height 0.35s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.scrolled {
+      height: 62px;
+      background: rgba(10, 10, 10, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 12px var(--amber);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      position: relative;
+      text-decoration: none;
+      color: var(--fg-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      transition: color 0.25s ease, background 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--fg);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .nav-year {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--fg-muted);
+      letter-spacing: 0.12em;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 166, 35, 0.55);
+      background: rgba(245, 166, 35, 0.12);
+      color: var(--amber-bright);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-spring);
+    }
+
+    .nav-cta:hover {
+      background: var(--amber);
+      color: #090909;
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--fg);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .menu-toggle span {
+      width: 18px;
+      height: 2px;
+      background: currentColor;
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.25s ease;
+    }
+
+    .menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav drawer */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 75;
+      background: rgba(8, 8, 8, 0.96);
+      backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.4rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease-out-expo);
+    }
+
+    .mobile-drawer.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer a {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 8vw, 3rem);
+      text-transform: uppercase;
+      color: var(--fg);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .mobile-drawer a:hover {
+      color: var(--amber);
+      transform: scale(1.05);
+    }
+
+    /* =====================================================================
+       BUTTONS — Magnetic editorial pills
+       ===================================================================== */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.9rem 1.85rem;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.015em;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform 0.35s var(--ease-spring), box-shadow 0.3s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+      will-change: transform;
+    }
+
+    .btn-primary {
+      background: var(--amber);
+      color: #0b0b0b;
+      box-shadow: 0 10px 30px rgba(245, 166, 35, 0.26);
+    }
+
+    .btn-primary:hover {
+      background: var(--amber-bright);
+      box-shadow: 0 14px 36px rgba(245, 166, 35, 0.42);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--fg);
+      border-color: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--fg);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-pill-dark {
+      background: transparent;
+      color: var(--fg);
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 0.85rem 2.2rem;
+    }
+
+    .btn-pill-dark:hover {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #090909;
+      box-shadow: 0 12px 32px rgba(245, 166, 35, 0.35);
+    }
+
+    /* =====================================================================
+       DECORATIVE DOODLES & FLOATING SOFTWARE BADGES (Reference signature)
+       ===================================================================== */
+    .doodle {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.92;
+      transition: transform 0.35s ease-out;
+    }
+
+    .doodle-draw path {
+      stroke-dasharray: 260;
+      stroke-dashoffset: 260;
+      transition: stroke-dashoffset 1.2s var(--ease-out-expo);
+    }
+
+    .in-view .doodle-draw path,
+    .hero-loaded .doodle-draw path {
+      stroke-dashoffset: 0;
+    }
+
+    .tool-tile {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      letter-spacing: 0.02em;
+      font-size: 1.35rem;
+      line-height: 1;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      user-select: none;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease-spring), box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .tool-tile span {
+      font-family: var(--font-mono);
+      font-size: 0.5rem;
+      letter-spacing: 0.08em;
+      margin-top: 2px;
+      opacity: 0.85;
+    }
+
+    .tool-tile:hover {
+      transform: translateY(-6px) scale(1.1) rotate(0deg) !important;
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.7), 0 0 22px rgba(245, 166, 35, 0.35);
+      z-index: 15;
+    }
+
+    .tool-html { background: linear-gradient(145deg, #2b140d, #190a06); color: #ff6d3f; border-color: rgba(255, 109, 63, 0.55); }
+    .tool-css  { background: linear-gradient(145deg, #0d1d33, #07101f); color: #4aa3ff; border-color: rgba(74, 163, 255, 0.55); }
+    .tool-js   { background: linear-gradient(145deg, #2d2508, #191403); color: #ffd93d; border-color: rgba(255, 217, 61, 0.55); }
+    .tool-ui   { background: linear-gradient(145deg, #241033, #13071c); color: #c77dff; border-color: rgba(199, 125, 255, 0.55); }
+    .tool-fg   { background: linear-gradient(145deg, #1b1b1d, #0f0f10); color: #f5f5f2; border-color: rgba(245, 166, 35, 0.55); }
+    .tool-vs   { background: linear-gradient(145deg, #0e2438, #07131f); color: #38bdf8; border-color: rgba(56, 189, 248, 0.55); }
+
+    /* =====================================================================
+       SECTION 01 — HERO (Inspired by Slide 1 "PORTFOLIO")
+       ===================================================================== */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(var(--nav-h) + 2.5rem) 0 4.5rem;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      position: relative;
+      z-index: 4;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.42rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(15, 15, 15, 0.65);
+      backdrop-filter: blur(8px);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--fg);
+      margin-bottom: 1.8rem;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s var(--ease-out-expo), transform 0.55s var(--ease-out-expo);
+    }
+
+    .hero-eyebrow .pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.85);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .hero-title-wrap {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.85rem, 13.5vw, 11.4rem);
+      line-height: 0.86;
+      letter-spacing: 0.015em;
+      text-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      opacity: 0;
+      transform: translateY(26px) scale(0.98);
+      transition: opacity 0.65s var(--ease-out-expo) 0.05s, transform 0.65s var(--ease-out-expo) 0.05s;
+    }
+
+    .hero-script {
+      position: absolute;
+      left: 50%;
+      bottom: -0.36em;
+      transform: translateX(-50%) rotate(-4deg) scale(0.94);
+      font-size: clamp(1.5rem, 5.2vw, 4.3rem);
+      white-space: nowrap;
+      z-index: 5;
+      opacity: 0;
+      transition: opacity 0.65s var(--ease-out-expo) 0.18s, transform 0.65s var(--ease-spring) 0.18s;
+    }
+
+    .hero-tagline {
+      margin-top: 2.9rem;
+      font-size: clamp(1rem, 2.2vw, 1.38rem);
+      font-weight: 700;
+      color: var(--fg);
+      letter-spacing: -0.01em;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s var(--ease-out-expo) 0.25s, transform 0.6s var(--ease-out-expo) 0.25s;
+    }
+
+    .hero-bio {
+      max-width: 600px;
+      margin: 0.9rem auto 2.1rem;
+      color: var(--fg-muted);
+      font-size: clamp(0.92rem, 1.45vw, 1.05rem);
+      line-height: 1.72;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s var(--ease-out-expo) 0.32s, transform 0.6s var(--ease-out-expo) 0.32s;
+    }
+
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s var(--ease-out-expo) 0.38s, transform 0.6s var(--ease-out-expo) 0.38s;
+    }
+
+    .hero-loaded .hero-eyebrow,
+    .hero-loaded .hero-title,
+    .hero-loaded .hero-tagline,
+    .hero-loaded .hero-bio,
+    .hero-loaded .hero-ctas {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .hero-loaded .hero-script {
+      opacity: 1;
+      transform: translateX(-50%) rotate(-4deg) scale(1);
+    }
+
+    /* Floating corner badges around the hero canvas */
+    .hero-float {
+      position: absolute;
+      z-index: 3;
+      animation: floatSoft 6s ease-in-out infinite;
+    }
+
+    .hero-float--1 { top: 20%; left: 7%; transform: rotate(-16deg); animation-delay: 0s; }
+    .hero-float--2 { top: 24%; right: 7%; transform: rotate(14deg); animation-delay: -1.6s; }
+    .hero-float--3 { bottom: 20%; left: 9%; transform: rotate(10deg); animation-delay: -3s; }
+    .hero-float--4 { bottom: 18%; right: 9%; transform: rotate(-12deg); animation-delay: -4.2s; }
+
+    @keyframes floatSoft {
+      0%, 100% { margin-top: 0; }
+      50% { margin-top: -12px; }
+    }
+
+    .hero-float .tool-tile {
+      width: 68px;
+      height: 68px;
+      font-size: 1.55rem;
+    }
+
+    /* Subtle dark paper card accent peeking from bottom-left (like reference camera/palette tile) */
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 1.6rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--fg-dim);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      z-index: 4;
+      text-decoration: none;
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(to bottom, var(--amber), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0% { transform: scaleY(0.35); transform-origin: top; opacity: 0.3; }
+      50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      100% { transform: scaleY(0.35); transform-origin: bottom; opacity: 0.2; }
+    }
+
+    /* =====================================================================
+       MARQUEE RIBBON — Editorial tape divider
+       ===================================================================== */
+    .marquee-wrap {
+      position: relative;
+      z-index: 5;
+      overflow: hidden;
+      background: var(--amber);
+      color: #090909;
+      padding: 0.85rem 0;
+      transform: rotate(-1.1deg) scale(1.02);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+      border-top: 2px solid #090909;
+      border-bottom: 2px solid #090909;
+      margin: 0.5rem 0 1rem;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 2.2rem;
+      animation: marqueeScroll 24s linear infinite;
+    }
+
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.8rem;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .marquee-star {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 900;
+    }
+
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* =====================================================================
+       SECTION SHELL
+       ===================================================================== */
+    .section {
+      position: relative;
+      padding: clamp(5rem, 9vw, 7.5rem) 0;
+      z-index: 2;
+    }
+
+    .section-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2.6rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.14);
+    }
+
+    /* Scroll Reveal helper */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* =====================================================================
+       SECTION 02 — TENTANG GUE (Inspired by Slide "HELLO I'AM")
+       ===================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: clamp(2.5rem, 6vw, 5rem);
+      align-items: center;
+    }
+
+    .about-copy {
+      position: relative;
+    }
+
+    .about-copy .heading-lockup {
+      margin-bottom: 2rem;
+    }
+
+    .about-copy .heading-lockup .script-overlay {
+      margin-left: 0.5rem;
+      font-size: clamp(2.3rem, 5vw, 4.1rem);
+    }
+
+    .about-text p {
+      color: #d6d6d0;
+      font-size: clamp(0.98rem, 1.35vw, 1.08rem);
+      line-height: 1.78;
+      margin-bottom: 1.15rem;
+      max-width: 520px;
+    }
+
+    .about-text strong {
+      color: var(--fg);
+      font-weight: 700;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 2rem;
+      max-width: 520px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 0.95rem 0.9rem;
+      backdrop-filter: blur(6px);
+      transition: transform 0.3s var(--ease-spring), border-color 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 166, 35, 0.5);
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      line-height: 1;
+      color: var(--amber);
+      letter-spacing: 0.02em;
+    }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--fg-muted);
+      margin-top: 0.35rem;
+    }
+
+    /* Amber creative nib badge beneath copy (directly echoing reference!) */
+    .about-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .nib-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffc966, var(--amber));
+      display: grid;
+      place-items: center;
+      color: #0b0b0b;
+      box-shadow: 0 0 28px rgba(245, 166, 35, 0.45);
+      flex-shrink: 0;
+    }
+
+    .about-badge-row span {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--fg-muted);
+      line-height: 1.5;
+    }
+
+    /* Right side die-cut sticker portrait */
+    .about-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portrait-stage {
+      position: relative;
+      width: min(100%, 420px);
+      display: flex;
+      justify-content: center;
+    }
+
+    .portrait-glow {
+      position: absolute;
+      inset: 14% 12% 8%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 166, 35, 0.24) 0%, rgba(255, 255, 255, 0.06) 48%, transparent 72%);
+      filter: blur(28px);
+      z-index: 0;
+    }
+
+    .portrait-img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 28px 42px rgba(0, 0, 0, 0.85));
+      transition: transform 0.55s var(--ease-spring), filter 0.4s ease;
+    }
+
+    .portrait-stage:hover .portrait-img {
+      transform: scale(1.035) rotate(-1.5deg);
+      filter: drop-shadow(0 32px 48px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 24px rgba(245, 166, 35, 0.2));
+    }
+
+    /* Small floating label sticker on portrait */
+    .portrait-chip {
+      position: absolute;
+      bottom: 8%;
+      left: -4%;
+      z-index: 4;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.48rem 0.95rem;
+      border-radius: 8px;
+      transform: rotate(-6deg);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65);
+      border: 2px solid #090909;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .portrait-chip .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    .about-arrow {
+      position: absolute;
+      top: 14%;
+      left: -14%;
+      width: 108px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+       SECTION 03 — LAYANAN (Services)
+       ===================================================================== */
+    .services-head {
+      text-align: center;
+      margin-bottom: 3.4rem;
+    }
+
+    .services-head p {
+      max-width: 540px;
+      margin: 1.15rem auto 0;
+      color: var(--fg-muted);
+      font-size: 0.98rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      position: relative;
+      background: linear-gradient(165deg, rgba(26, 26, 26, 0.92), rgba(14, 14, 14, 0.94));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 2rem 1.8rem 1.9rem;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(245, 166, 35, 0.15), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .service-card:hover {
+      border-color: rgba(245, 166, 35, 0.58);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .service-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(245, 166, 35, 0.12);
+      border: 1px solid rgba(245, 166, 35, 0.35);
+      display: grid;
+      place-items: center;
+      color: var(--amber);
+      transition: transform 0.35s var(--ease-spring), background 0.3s ease, color 0.3s ease;
+    }
+
+    .service-card:hover .service-icon {
+      background: var(--amber);
+      color: #0a0a0a;
+      transform: rotate(-6deg) scale(1.08);
+    }
+
+    .service-index {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.12);
+      transition: color 0.3s ease;
+    }
+
+    .service-card:hover .service-index {
+      color: rgba(245, 166, 35, 0.55);
+    }
+
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.05;
+      color: var(--fg);
+    }
+
+    .service-card p {
+      color: var(--fg-muted);
+      font-size: 0.95rem;
+      line-height: 1.68;
+      flex: 1;
+    }
+
+    .service-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.9rem;
+      border-top: 1px dashed rgba(255, 255, 255, 0.12);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--amber);
+    }
+
+    .service-footer .arrow {
+      display: inline-block;
+      transition: transform 0.25s ease;
+    }
+
+    .service-card:hover .service-footer .arrow {
+      transform: translateX(5px);
+    }
+
+    /* =====================================================================
+       SECTION 04 — SKILLS & TOOLS (Iconic white crumpled paper sheet!)
+       ===================================================================== */
+    .skills-head {
+      text-align: center;
+      margin-bottom: 2.4rem;
+    }
+
+    .paper-sheet-wrap {
+      position: relative;
+      max-width: 980px;
+      margin-inline: auto;
+      filter: drop-shadow(0 28px 60px rgba(0, 0, 0, 0.85));
+    }
+
+    /* Tape strips pinned on top corners */
+    .tape-strip {
+      position: absolute;
+      width: 112px;
+      height: 28px;
+      background: rgba(245, 166, 35, 0.82);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      z-index: 6;
+      opacity: 0.9;
+      clip-path: polygon(2% 0%, 98% 4%, 100% 96%, 0% 92%);
+    }
+
+    .tape-strip--left {
+      top: -12px;
+      left: 6%;
+      transform: rotate(-8deg);
+    }
+
+    .tape-strip--right {
+      top: -10px;
+      right: 6%;
+      transform: rotate(7deg);
+    }
+
+    .paper-sheet {
+      position: relative;
+      background-color: var(--paper);
+      background-image: var(--tex-white-paper);
+      background-size: cover;
+      background-position: center;
+      color: var(--ink);
+      padding: clamp(2.4rem, 5vw, 3.8rem) clamp(1.6rem, 4.5vw, 3.6rem);
+      clip-path: polygon(
+        0% 1.8%, 4% 0.2%, 10% 1.5%, 17% 0%, 24% 1.4%, 32% 0.3%, 40% 1.6%, 48% 0.1%, 56% 1.5%,
+        64% 0.2%, 72% 1.7%, 80% 0.1%, 88% 1.6%, 94% 0.2%, 100% 1.8%,
+        99.6% 98.2%, 94% 99.6%, 86% 98.3%, 78% 100%, 70% 98.4%, 62% 99.7%, 54% 98.3%,
+        45% 99.9%, 36% 98.4%, 28% 99.8%, 19% 98.2%, 11% 99.6%, 4% 98.3%, 0% 99.8%
+      );
+      display: grid;
+      grid-template-columns: 1.12fr 1px 0.88fr;
+      gap: clamp(1.8rem, 4vw, 3rem);
+      align-items: start;
+    }
+
+    .paper-divider {
+      width: 1px;
+      align-self: stretch;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(18, 18, 18, 0.3) 0px,
+        rgba(18, 18, 18, 0.3) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+    }
+
+    .paper-col-title {
+      font-family: var(--font-script);
+      font-size: clamp(1.85rem, 3.2vw, 2.35rem);
+      color: var(--ink);
+      margin-bottom: 1.35rem;
+      line-height: 1.1;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .paper-col-title::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: var(--amber);
+      border-radius: 2px;
+    }
+
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .skill-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+      padding: 0.25rem 0;
+    }
+
+    .skill-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+
+    .skill-meta .bullet {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      margin-right: 0.6rem;
+      box-shadow: 0 0 0 2px #121212;
+    }
+
+    .skill-meta .lvl {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .skill-bar {
+      height: 8px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(18, 18, 18, 0.14);
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #121212, #2e2e2a 70%, var(--amber) 100%);
+      transition: width 1.1s var(--ease-out-expo);
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.05rem;
+      padding-top: 0.35rem;
+    }
+
+    .paper-tool-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      text-align: center;
+    }
+
+    .paper-tool-item .tool-tile {
+      width: 66px;
+      height: 66px;
+      font-size: 1.5rem;
+      border: 2px solid rgba(18, 18, 18, 0.88);
+    }
+
+    .paper-tool-item:nth-child(odd) .tool-tile { transform: rotate(-4deg); }
+    .paper-tool-item:nth-child(even) .tool-tile { transform: rotate(4deg); }
+
+    .paper-tool-name {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tool-note-box {
+      margin-top: 1.4rem;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      background: rgba(18, 18, 18, 0.07);
+      border-left: 3px solid var(--amber);
+      font-size: 0.84rem;
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 3.6rem;
+      transition: opacity 0.2s ease;
+    }
+
+    /* =====================================================================
+       SECTION 05 — SELECTED WORKS (Gallery Collage + Coming Soon)
+       ===================================================================== */
+    .works-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .works-sub {
+      max-width: 440px;
+      color: var(--fg-muted);
+      font-size: 0.96rem;
+      margin-top: 0.6rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.52rem 1.05rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--fg-muted);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--fg);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .filter-btn.active {
+      background: var(--amber);
+      color: #090909;
+      border-color: var(--amber);
+      font-weight: 700;
+    }
+
+    /* Coming soon announcement banner styled like a taped editorial strip */
+    .coming-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 1.15rem 1.5rem;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(245, 166, 35, 0.14), rgba(20, 20, 20, 0.85));
+      border: 1px dashed rgba(245, 166, 35, 0.6);
+      margin-bottom: 2rem;
+    }
+
+    .coming-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .coming-badge {
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      background: var(--amber);
+      color: #090909;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .coming-banner p {
+      color: var(--fg);
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    /* Featured Live Project Spotlight Card inside #karya */
+    .work-featured {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 0;
+      margin-bottom: 1.8rem;
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(150deg, rgba(24, 24, 24, 0.96), rgba(13, 13, 13, 0.98));
+      border: 1.5px solid rgba(245, 166, 35, 0.45);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+      transition: transform 0.4s var(--ease-spring), border-color 0.3s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+
+    .work-featured:hover {
+      transform: translateY(-6px);
+      border-color: var(--amber);
+      box-shadow: 0 34px 68px rgba(0, 0, 0, 0.8), 0 0 34px rgba(245, 166, 35, 0.16);
+    }
+
+    .work-featured.hidden {
+      display: none;
+    }
+
+    .browser-frame {
+      display: flex;
+      flex-direction: column;
+      background: #1a1a1c;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 0.95rem;
+      background: #111113;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .b-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .b-dot--r { background: #ff5f57; }
+    .b-dot--y { background: #febc2e; }
+    .b-dot--g { background: #28c840; }
+
+    .browser-url {
+      margin-left: 0.55rem;
+      flex: 1;
+      padding: 0.22rem 0.7rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--fg-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .browser-screen {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      min-height: 290px;
+      background: #0d0d0d;
+    }
+
+    .browser-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.65s var(--ease-out-expo);
+    }
+
+    .work-featured:hover .browser-screen img {
+      transform: scale(1.045);
+    }
+
+    .live-pill {
+      position: absolute;
+      bottom: 0.85rem;
+      left: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.34rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(9, 9, 9, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(74, 222, 128, 0.65);
+      color: #86efac;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .live-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 10px #4ade80;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .work-featured-body {
+      padding: clamp(1.5rem, 3vw, 2.2rem);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      justify-content: center;
+    }
+
+    .work-featured-body h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.2vw, 2.45rem);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.02;
+      color: var(--fg);
+    }
+
+    .work-featured-body p {
+      color: #d6d6d0;
+      font-size: 0.94rem;
+      line-height: 1.66;
+    }
+
+    .feature-highlights {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem 0.85rem;
+      padding: 0.85rem 0;
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.14);
+    }
+
+    .feature-highlights li {
+      font-size: 0.8rem;
+      color: var(--fg-muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.45rem;
+      line-height: 1.4;
+    }
+
+    .feature-highlights li::before {
+      content: '✦';
+      color: var(--amber);
+      font-size: 0.72rem;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    .feature-highlights strong {
+      color: var(--fg);
+      font-weight: 700;
+    }
+
+    .work-featured-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 0.25rem;
+    }
+
+    .work-featured-actions .btn {
+      padding: 0.72rem 1.35rem;
+      font-size: 0.85rem;
+    }
+
+    .modal-sections-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .modal-mini-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 0.8rem 0.9rem;
+    }
+
+    .modal-mini-card > strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      margin-bottom: 0.3rem;
+    }
+
+    .modal-mini-card > span {
+      display: block;
+      font-size: 0.82rem;
+      color: #d6d6d0;
+      line-height: 1.48;
+    }
+
+    .modal-mini-card > span strong {
+      color: var(--fg);
+      font-weight: 700;
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .work-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #121212;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.4s var(--ease-spring), border-color 0.3s ease, box-shadow 0.35s ease, opacity 0.35s ease;
+    }
+
+    .work-card.hidden {
+      display: none;
+    }
+
+    .work-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(245, 166, 35, 0.65);
+      box-shadow: 0 28px 54px rgba(0, 0, 0, 0.75);
+    }
+
+    .work-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #0d0d0d;
+    }
+
+    .work-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.65s var(--ease-out-expo), filter 0.35s ease;
+    }
+
+    .work-card:hover .work-media img {
+      transform: scale(1.07);
+    }
+
+    .work-status {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(9, 9, 9, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(245, 166, 35, 0.55);
+      color: var(--amber-bright);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .work-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(9, 9, 9, 0.88), transparent 55%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 0.9rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .work-card:hover .work-overlay {
+      opacity: 1;
+    }
+
+    .work-view-pill {
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      background: var(--amber);
+      color: #090909;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .work-body {
+      padding: 1.25rem 1.3rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex: 1;
+    }
+
+    .work-cat {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    .work-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.05;
+      color: var(--fg);
+    }
+
+    .work-body p {
+      color: var(--fg-muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .work-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: auto;
+      padding-top: 0.5rem;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      padding: 0.22rem 0.58rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #d6d6d0;
+    }
+
+    /* =====================================================================
+       SECTION 06 — LET'S CONNECT & TORN WHITE FOOTER (Reference "THANK YOU")
+       ===================================================================== */
+    .connect-section {
+      position: relative;
+      padding: clamp(5.5rem, 11vw, 8.5rem) 0 clamp(4rem, 7vw, 5.5rem);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .connect-lockup .display-title {
+      font-size: clamp(3.6rem, 11vw, 8.8rem);
+      line-height: 0.88;
+    }
+
+    .connect-lockup .script-overlay {
+      font-size: clamp(2.1rem, 5.2vw, 4.2rem);
+      margin-top: -0.32em;
+    }
+
+    .connect-sub {
+      max-width: 520px;
+      margin: 1.8rem auto 2.2rem;
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      color: #d9d9d2;
+      font-weight: 500;
+    }
+
+    /* Torn white crumpled paper bottom footer bar — directly from reference! */
+    .torn-footer {
+      position: relative;
+      z-index: 4;
+      background-color: var(--paper);
+      background-image: var(--tex-white-paper);
+      background-size: cover;
+      background-position: center bottom;
+      color: var(--ink);
+      padding: 3.1rem 0 2rem;
+      margin-top: -1px;
+      clip-path: polygon(
+        0% 24%, 4% 12%, 9% 22%, 14% 8%, 19% 20%, 24% 11%, 30% 23%, 36% 7%, 42% 18%,
+        48% 10%, 54% 21%, 60% 9%, 66% 22%, 72% 11%, 78% 20%, 84% 8%, 90% 19%, 96% 10%, 100% 22%,
+        100% 100%, 0% 100%
+      );
+      filter: drop-shadow(0 -14px 32px rgba(0, 0, 0, 0.7));
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem 2rem;
+    }
+
+    .footer-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem 1.8rem;
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .footer-link:hover {
+      background: rgba(245, 166, 35, 0.32);
+      transform: translateY(-2px);
+    }
+
+    .footer-link .icon-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--paper);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    /* =====================================================================
+       MODALS (Contact, Service Detail, Project Preview)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(4, 4, 4, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      position: relative;
+      width: min(100%, 580px);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #131313;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 22px;
+      padding: 2rem;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85);
+      transform: translateY(24px) scale(0.96);
+      transition: transform 0.35s var(--ease-spring);
+    }
+
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-panel--wide {
+      width: min(100%, 740px);
+      padding: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(12, 12, 12, 0.85);
+      color: var(--fg);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      z-index: 5;
+      transition: background 0.2s ease, transform 0.25s ease, color 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--amber);
+      color: #090909;
+      border-color: var(--amber);
+      transform: rotate(90deg);
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      text-transform: uppercase;
+      line-height: 1;
+      color: var(--fg);
+    }
+
+    .modal-script {
+      font-family: var(--font-script);
+      color: var(--amber);
+      font-size: 1.6rem;
+      display: block;
+      margin-top: -0.25rem;
+      margin-bottom: 1.2rem;
+    }
+
+    /* Form inside Contact Modal */
+    .form-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.8rem 0.95rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .field select option {
+      background: #141414;
+      color: var(--fg);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--amber);
+      background: rgba(245, 166, 35, 0.06);
+    }
+
+    .field textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .contact-quick-copy {
+      margin-top: 1.15rem;
+      padding-top: 1rem;
+      border-top: 1px dashed rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      font-size: 0.85rem;
+      color: var(--fg-muted);
+    }
+
+    .copy-btn {
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 166, 35, 0.45);
+      background: rgba(245, 166, 35, 0.1);
+      color: var(--amber-bright);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--amber);
+      color: #090909;
+    }
+
+    .preview-modal-media {
+      width: 100%;
+      aspect-ratio: 16 / 7;
+      max-height: 230px;
+      background: #0a0a0a;
+      overflow: hidden;
+    }
+
+    .preview-modal-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      display: block;
+    }
+
+    .preview-modal-body {
+      padding: 1.35rem 1.7rem 1.55rem;
+    }
+
+    .deliverable-list {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      margin: 1.25rem 0 1.6rem;
+    }
+
+    .deliverable-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: #e4e4de;
+      font-size: 0.94rem;
+    }
+
+    .deliverable-list li::before {
+      content: '✦';
+      color: var(--amber);
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 1.6rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid #090909;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.7);
+      padding: 0.75rem 1.3rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      z-index: 150;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      opacity: 0;
+      transition: transform 0.4s var(--ease-spring), opacity 0.3s ease;
+      pointer-events: none;
+      max-width: calc(100vw - 2rem);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Subtle confetti sparks */
+    .spark {
+      position: fixed;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 200;
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (max-width: 980px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .about-copy .heading-lockup--left {
+        align-items: center;
+        text-align: center;
+      }
+
+      .about-text p {
+        margin-inline: auto;
+      }
+
+      .about-stats {
+        margin-inline: auto;
+      }
+
+      .about-badge-row {
+        justify-content: center;
+        text-align: left;
+      }
+
+      .about-arrow {
+        display: none;
+      }
+
+      .services-grid,
+      .works-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .paper-sheet {
+        grid-template-columns: 1fr;
+        gap: 2.2rem;
+      }
+
+      .paper-divider {
+        width: 100%;
+        height: 1px;
+        background: repeating-linear-gradient(
+          to right,
+          rgba(18, 18, 18, 0.3) 0px,
+          rgba(18, 18, 18, 0.3) 6px,
+          transparent 6px,
+          transparent 12px
+        );
+      }
+
+      .hero-float { display: none; }
+
+      .work-featured {
+        grid-template-columns: 1fr;
+      }
+
+      .browser-frame {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .browser-screen {
+        min-height: 220px;
+      }
+    }
+
+    @media (max-width: 720px), (pointer: coarse) {
+      .cursor-glow { display: none !important; }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        width: min(100% - 1.75rem, var(--container));
+      }
+
+      .nav-links,
+      .nav-year,
+      .nav-cta {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .hero-eyebrow {
+        font-size: 0.66rem;
+        padding: 0.36rem 0.85rem;
+      }
+
+      .hero-title {
+        font-size: clamp(2.6rem, 14vw, 4.3rem);
+      }
+
+      .hero-script {
+        font-size: clamp(1.28rem, 5.8vw, 2.05rem);
+        bottom: -0.5em;
+      }
+
+      .hero-tagline {
+        margin-top: 2.35rem;
+        padding-inline: 0.25rem;
+      }
+
+      .hero-bio {
+        padding-inline: 0.2rem;
+      }
+
+      .hero-ctas {
+        width: 100%;
+      }
+
+      .hero-ctas .btn {
+        padding: 0.82rem 1.45rem;
+        font-size: 0.88rem;
+      }
+
+      .marquee-wrap {
+        transform: rotate(-1.1deg);
+        margin-inline: -0.5rem;
+      }
+
+      .services-grid,
+      .works-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-highlights,
+      .modal-sections-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.6rem;
+      }
+
+      .stat-num { font-size: 1.55rem; }
+
+      .tools-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.85rem;
+      }
+
+      .torn-footer {
+        padding-top: 3.4rem;
+        clip-path: polygon(
+          0% 14%, 7% 6%, 15% 15%, 24% 5%, 34% 14%, 45% 6%, 56% 15%, 67% 6%, 78% 14%, 89% 6%, 100% 14%,
+          100% 100%, 0% 100%
+        );
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .portrait-chip {
+        left: 4%;
+        bottom: 4%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Scroll progress & desktop spotlight -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- =================================================================
+       STICKY HEADER (Top editorial bar echoing the reference slides)
+       ================================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-mark" aria-label="Pramazaky Home">
+        <span class="brand-dot"></span>
+        <span>Pramazaky</span>
+      </a>
+
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#layanan">Layanan</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#karya">Karya</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <span class="nav-year">Portfolio '26</span>
+        <button class="nav-cta" data-open-contact type="button">Ngobrol Yuk ↗</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="#tentang">Tentang Gue</a>
+    <a href="#layanan">Layanan</a>
+    <a href="#skills">Skills &amp; Tools</a>
+    <a href="#karya">Selected Works</a>
+    <a href="#kontak">Let's Connect</a>
+    <button class="btn btn-primary" data-open-contact type="button">Contact Me</button>
+  </div>
+
+  <main id="top">
+    <!-- =================================================================
+         HERO — Slide 1 "PORTFOLIO" Vibe
+         ================================================================= -->
+    <section class="hero" id="hero">
+      <!-- Floating Tilted Software/Skill Tiles (mirroring Ps/Ai/Pr/Id in reference) -->
+      <div class="hero-float hero-float--1 parallax" data-speed="0.03">
+        <div class="tool-tile tool-html" title="HTML5 — Struktur web yang bersih & semantik">H5<span>HTML</span></div>
+      </div>
+      <div class="hero-float hero-float--2 parallax" data-speed="-0.035">
+        <div class="tool-tile tool-css" title="CSS3 — Styling responsif & animasi halus">C3<span>CSS</span></div>
+      </div>
+      <div class="hero-float hero-float--3 parallax" data-speed="0.04">
+        <div class="tool-tile tool-js" title="JavaScript — Interaksi dinamis & kreatif">JS<span>SCRIPT</span></div>
+      </div>
+      <div class="hero-float hero-float--4 parallax" data-speed="-0.028">
+        <div class="tool-tile tool-ui" title="UI/UX Design — Antarmuka intuitif & modern">UI<span>DESIGN</span></div>
+      </div>
+
+      <!-- Hand-drawn Amber Squiggles (SVG strokes drawn on load) -->
+      <svg class="doodle doodle-draw parallax" data-speed="0.02" style="top: 14%; left: 22%; width: 76px;" viewBox="0 0 90 36" fill="none" aria-hidden="true">
+        <path d="M5 24 C18 4, 28 34, 42 14 C56 -2, 66 32, 85 10" stroke="#f5a623" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <svg class="doodle doodle-draw parallax" data-speed="-0.022" style="bottom: 24%; right: 20%; width: 74px;" viewBox="0 0 90 36" fill="none" aria-hidden="true">
+        <path d="M8 14 C22 34, 34 4, 48 22 C62 36, 74 8, 84 16" stroke="#f5a623" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>
+      <svg class="doodle parallax" data-speed="0.015" style="top: 32%; right: 24%; width: 28px;" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 2 L19 13 L30 16 L19 19 L16 30 L13 19 L2 16 L13 13 Z" fill="#f5a623"/>
+      </svg>
+      <svg class="doodle parallax" data-speed="-0.018" style="bottom: 30%; left: 22%; width: 22px;" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 2 L18.5 13.5 L30 16 L18.5 18.5 L16 30 L13.5 18.5 L2 16 L13.5 13.5 Z" fill="#f4f4f0" opacity="0.8"/>
+      </svg>
+
+      <div class="container hero-content">
+        <div class="hero-eyebrow">
+          <span class="pulse" aria-hidden="true"></span>
+          <span>15 Tahun · Creative Portfolio</span>
+        </div>
+
+        <div class="hero-title-wrap">
+          <h1 class="display-title hero-title">PRAMAZAKY</h1>
+          <span class="script-overlay hero-script">Designer &amp; Web Developer</span>
+        </div>
+
+        <p class="hero-tagline">Creating Digital Experiences That Stand Out.</p>
+        <p class="hero-bio">
+          Halo, gue Pramazaky! Seorang designer dan web developer berusia 15 tahun yang passionate dalam desain, teknologi, dan kreativitas. Gue suka membuat website modern, interaktif, dan nyaman digunakan.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#karya" class="btn btn-primary magnetic">
+            <span>Lihat Karya</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <button type="button" class="btn btn-outline magnetic" data-open-contact>
+            <span>Hubungi Gue</span>
+          </button>
+        </div>
+      </div>
+
+      <a href="#tentang" class="hero-scroll-hint" aria-label="Scroll ke Tentang Gue">
+        <span>Scroll</span>
+        <span class="hero-scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- Editorial Marquee Ribbon -->
+    <div style="overflow: hidden; padding: 0.9rem 0;">
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">Web Design <span class="marquee-star">✦</span></span>
+        <span class="marquee-item">Web Development <span class="marquee-star">✦</span></span>
+        <span class="marquee-item">UI / UX Design <span class="marquee-star">✦</span></span>
+        <span class="marquee-item">Interactive Experiences <span class="marquee-star">✦</span></span>
+        <span class="marquee-item">Pramazaky Studio <span class="marquee-star">✦</span></span>
+        <span class="marquee-item">HTML · CSS · JS <span class="marquee-star">✦</span></span>
+        <!-- Duplicate for seamless loop -->
+        <span class="marquee-item">Web Design <span class="marquee-star">✦</span></span>
+        <span class="marquee-item">Web Development <span class="marquee-star">✦</span></span>
+        <span class="marquee-item">UI / UX Design <span class="marquee-star">✦</span></span>
+        <span class="marquee-item">Interactive Experiences <span class="marquee-star">✦</span></span>
+        <span class="marquee-item">Pramazaky Studio <span class="marquee-star">✦</span></span>
+        <span class="marquee-item">HTML · CSS · JS <span class="marquee-star">✦</span></span>
+      </div>
+    </div>
+    </div>
+
+    <!-- =================================================================
+         TENTANG GUE — Slide "HELLO I'AM" Style
+         ================================================================= -->
+    <section class="section" id="tentang">
+      <div class="container">
+        <div class="section-meta reveal">
+          <span class="micro-label">01 / Tentang Gue</span>
+          <span class="micro-label">Profile &amp; Story</span>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <div class="heading-lockup heading-lockup--left">
+              <h2 class="display-title">HELLO I'M</h2>
+              <span class="script-overlay">Pramazaky</span>
+            </div>
+
+            <div class="about-text">
+              <p>
+                Nama gue <strong>Pramazaky</strong>. Di usia <strong>15 tahun</strong>, gue sedang mengembangkan kemampuan dalam dunia desain digital dan pengembangan website.
+              </p>
+              <p>
+                Gue percaya bahwa desain yang bagus bisa membuat pengalaman digital terasa lebih menarik. Gue selalu belajar hal baru untuk menciptakan karya yang <strong>kreatif, fungsional, dan punya karakter sendiri</strong>.
+              </p>
+            </div>
+
+            <div class="about-stats">
+              <div class="stat-card">
+                <div class="stat-num" data-count="15">0</div>
+                <div class="stat-label">Usia / Y.O</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-num" data-count="3">0</div>
+                <div class="stat-label">Fokus Layanan</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-num" data-count="6">0</div>
+                <div class="stat-label">Core Skills</div>
+              </div>
+            </div>
+
+            <div class="about-badge-row">
+              <div class="nib-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+                  <path d="M2 2l7.586 7.586"/>
+                  <circle cx="11" cy="11" r="2"/>
+                </svg>
+              </div>
+              <span>Always learning, experimenting, and crafting clean digital experiences with character.</span>
+            </div>
+          </div>
+
+          <div class="about-visual reveal reveal-delay-2">
+            <!-- Squiggle doodle near portrait -->
+            <svg class="doodle doodle-draw" style="top: -4%; right: 2%; width: 64px;" viewBox="0 0 70 32" fill="none" aria-hidden="true">
+              <path d="M4 22 C16 4, 24 30, 38 12 C50 -2, 58 26, 66 8" stroke="#f5a623" stroke-width="4.5" stroke-linecap="round"/>
+            </svg>
+
+            <div class="portrait-stage">
+              <div class="portrait-glow" aria-hidden="true"></div>
+              <!-- Hand-drawn dashed chalk arrow pointing at the sticker portrait -->
+              <svg class="about-arrow doodle-draw" viewBox="0 0 120 75" fill="none" aria-hidden="true">
+                <path d="M8 65 C30 22, 68 18, 108 32" stroke="#f4f4f0" stroke-width="2.4" stroke-dasharray="6 6" stroke-linecap="round"/>
+                <path d="M96 20 L110 33 L94 42" stroke="#f4f4f0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+
+              <!-- Tip: Untuk mengganti dengan foto asli Pramazaky, cukup ganti src img di bawah ini dengan foto PNG cutout atau JPG pilihanmu -->
+              <img class="portrait-img" src="assets/portrait.png" alt="Ilustrasi stiker hitam-putih Pramazaky, designer dan web developer berusia 15 tahun" />
+
+              <div class="portrait-chip">
+                <span class="dot" aria-hidden="true"></span>
+                <span>Designer &amp; Dev</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         LAYANAN — Interactive Service Cards
+         ================================================================= -->
+    <section class="section" id="layanan">
+      <svg class="doodle doodle-draw parallax" data-speed="0.02" style="top: 12%; right: 6%; width: 68px;" viewBox="0 0 80 34" fill="none" aria-hidden="true">
+        <path d="M4 20 C18 4, 28 30, 42 12 C56 0, 64 28, 76 12" stroke="#f5a623" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>
+
+      <div class="container">
+        <div class="section-meta reveal">
+          <span class="micro-label">02 / Layanan</span>
+          <span class="micro-label">What I Can Do</span>
+        </div>
+
+        <div class="services-head reveal">
+          <div class="heading-lockup">
+            <h2 class="display-title">LAYANAN</h2>
+            <span class="script-overlay">Creative Services</span>
+          </div>
+          <p>Klik kartu di bawah untuk melihat detail ruang lingkup &amp; hasil yang bisa gue bantu wujudkan.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal" data-service="web-design" tabindex="0" role="button" aria-label="Detail layanan Web Design">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3"/>
+                  <path d="M3 9h18"/>
+                  <path d="M9 21V9"/>
+                </svg>
+              </div>
+              <span class="service-index">01</span>
+            </div>
+            <h3>Web Design</h3>
+            <p>Mendesain tampilan website yang modern, menarik, dan mudah digunakan.</p>
+            <div class="service-footer">
+              <span>Lihat Detail</span>
+              <span class="arrow">→</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal reveal-delay-1" data-service="web-dev" tabindex="0" role="button" aria-label="Detail layanan Web Development">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"/>
+                  <polyline points="8 6 2 12 8 18"/>
+                  <line x1="14" y1="4" x2="10" y2="20"/>
+                </svg>
+              </div>
+              <span class="service-index">02</span>
+            </div>
+            <h3>Web Development</h3>
+            <p>Membangun website responsif untuk desktop, tablet, dan smartphone.</p>
+            <div class="service-footer">
+              <span>Lihat Detail</span>
+              <span class="arrow">→</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal reveal-delay-2" data-service="ui-design" tabindex="0" role="button" aria-label="Detail layanan UI Design">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                  <path d="M2 17l10 5 10-5"/>
+                  <path d="M2 12l10 5 10-5"/>
+                </svg>
+              </div>
+              <span class="service-index">03</span>
+            </div>
+            <h3>UI Design</h3>
+            <p>Membuat antarmuka digital yang bersih dan intuitif.</p>
+            <div class="service-footer">
+              <span>Lihat Detail</span>
+              <span class="arrow">→</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SKILLS & TOOLS — Iconic White Crumpled Paper Sheet (from Reference!)
+         ================================================================= -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-meta reveal">
+          <span class="micro-label">03 / Skills &amp; Tools</span>
+          <span class="micro-label">Toolbox</span>
+        </div>
+
+        <div class="skills-head reveal">
+          <div class="heading-lockup">
+            <h2 class="display-title">SKILLS &amp; TOOLS</h2>
+            <span class="script-overlay">Pramazaky</span>
+          </div>
+        </div>
+
+        <div class="paper-sheet-wrap reveal reveal-delay-1">
+          <span class="tape-strip tape-strip--left" aria-hidden="true"></span>
+          <span class="tape-strip tape-strip--right" aria-hidden="true"></span>
+
+          <div class="paper-sheet" id="skillsSheet">
+            <!-- Left Column: Core Skills -->
+            <div>
+              <h3 class="paper-col-title">Core Skills</h3>
+              <ul class="skill-list">
+                <li class="skill-row">
+                  <div class="skill-meta">
+                    <span><span class="bullet"></span>Web Design</span>
+                    <span class="lvl">Layout &amp; Visual</span>
+                  </div>
+                  <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+                </li>
+                <li class="skill-row">
+                  <div class="skill-meta">
+                    <span><span class="bullet"></span>Web Development</span>
+                    <span class="lvl">Responsive Build</span>
+                  </div>
+                  <div class="skill-bar"><div class="skill-fill" data-width="82"></div></div>
+                </li>
+                <li class="skill-row">
+                  <div class="skill-meta">
+                    <span><span class="bullet"></span>UI/UX Design</span>
+                    <span class="lvl">Clean Interface</span>
+                  </div>
+                  <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+                </li>
+                <li class="skill-row">
+                  <div class="skill-meta">
+                    <span><span class="bullet"></span>HTML</span>
+                    <span class="lvl">Semantic Structure</span>
+                  </div>
+                  <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
+                </li>
+                <li class="skill-row">
+                  <div class="skill-meta">
+                    <span><span class="bullet"></span>CSS</span>
+                    <span class="lvl">Flex / Grid / Motion</span>
+                  </div>
+                  <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+                </li>
+                <li class="skill-row">
+                  <div class="skill-meta">
+                    <span><span class="bullet"></span>JavaScript</span>
+                    <span class="lvl">DOM &amp; Interactivity</span>
+                  </div>
+                  <div class="skill-bar"><div class="skill-fill" data-width="76"></div></div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="paper-divider" aria-hidden="true"></div>
+
+            <!-- Right Column: Software / Stack Badges (inspired by Ps Ai Pr!) -->
+            <div>
+              <h3 class="paper-col-title">Stack &amp; Tools</h3>
+              <div class="tools-grid">
+                <div class="paper-tool-item">
+                  <button type="button" class="tool-tile tool-html" data-tool-note="HTML5 — Fondasi struktur semantik biar website rapi, ringan, dan SEO-friendly.">H5<span>HTML</span></button>
+                  <span class="paper-tool-name">HTML5</span>
+                </div>
+                <div class="paper-tool-item">
+                  <button type="button" class="tool-tile tool-css" data-tool-note="CSS3 — Mengatur grid, tipografi, dark aesthetic, dan transisi halus di semua layar.">C3<span>CSS</span></button>
+                  <span class="paper-tool-name">CSS3</span>
+                </div>
+                <div class="paper-tool-item">
+                  <button type="button" class="tool-tile tool-js" data-tool-note="JavaScript — Bikin halaman hidup dengan efek interaksi, modal, filter, dan animasi.">JS<span>ES6</span></button>
+                  <span class="paper-tool-name">JavaScript</span>
+                </div>
+                <div class="paper-tool-item">
+                  <button type="button" class="tool-tile tool-ui" data-tool-note="UI/UX — Fokus pada kenyamanan pengguna, hirarki visual yang jelas, dan desain bersih.">UX<span>FLOW</span></button>
+                  <span class="paper-tool-name">UI/UX</span>
+                </div>
+                <div class="paper-tool-item">
+                  <button type="button" class="tool-tile tool-fg" data-tool-note="Figma — Tempat nyusun wireframe, eksplorasi layout, dan komponen antarmuka.">Fg<span>DESIGN</span></button>
+                  <span class="paper-tool-name">Figma</span>
+                </div>
+                <div class="paper-tool-item">
+                  <button type="button" class="tool-tile tool-vs" data-tool-note="VS Code — Editor utama buat nulis kode yang rapi, cepat, dan terstruktur.">VS<span>CODE</span></button>
+                  <span class="paper-tool-name">VS Code</span>
+                </div>
+              </div>
+
+              <div class="tool-note-box" id="toolNoteBox">
+                💡 <strong>Klik / hover</strong> salah satu badge di atas untuk melihat gimana gue memakainya.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SELECTED WORKS — Collage Preview + Coming Soon
+         ================================================================= -->
+    <section class="section" id="karya">
+      <div class="container">
+        <div class="section-meta reveal">
+          <span class="micro-label">04 / Selected Works</span>
+          <span class="micro-label">Lab &amp; Coming Soon</span>
+        </div>
+
+        <div class="works-head reveal">
+          <div>
+            <div class="heading-lockup heading-lockup--left">
+              <h2 class="display-title">SELECTED WORKS</h2>
+              <span class="script-overlay">Creative Lab</span>
+            </div>
+            <p class="works-sub">Koleksi proyek dan eksperimen kreatif gue dalam desain dan pengembangan website.</p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter kategori karya">
+            <button type="button" class="filter-btn active" data-filter="all">Semua</button>
+            <button type="button" class="filter-btn" data-filter="live">Live</button>
+            <button type="button" class="filter-btn" data-filter="web-design">Web Design</button>
+            <button type="button" class="filter-btn" data-filter="ui-design">UI Design</button>
+            <button type="button" class="filter-btn" data-filter="web-dev">Web Dev</button>
+          </div>
+        </div>
+
+        <div class="coming-banner reveal">
+          <div class="coming-banner-left">
+            <span class="coming-badge" style="background: #4ade80; color: #052e16;">Live + Lab</span>
+            <p>1 proyek live sudah bisa langsung dikunjungi — dan 3 konsep lainnya sedang dalam proses pengerjaan.</p>
+          </div>
+          <a href="https://fans-freya.modulify.website/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 0.52rem 1.15rem; font-size: 0.8rem;">
+            Buka Live Site ↗
+          </a>
+        </div>
+
+        <!-- Featured Live Project from https://fans-freya.modulify.website/ -->
+        <article class="work-featured reveal" id="featuredWork" data-category="live web-design ui-design web-dev" data-work="3" tabindex="0" role="button" aria-label="Detail proyek live M Pramazaky Arsip Digital Vol. 15">
+          <div class="browser-frame">
+            <div class="browser-bar" aria-hidden="true">
+              <span class="b-dot b-dot--r"></span>
+              <span class="b-dot b-dot--y"></span>
+              <span class="b-dot b-dot--g"></span>
+              <span class="browser-url">https://fans-freya.modulify.website/</span>
+            </div>
+            <div class="browser-screen">
+              <span class="live-pill"><span class="dot" aria-hidden="true"></span> Live Project · Vol. 15</span>
+              <img src="assets/mockup_freya.jpg" alt="Tampilan asli website M Pramazaky Arsip Digital Vol. 15 bergaya retro Y2K di fans-freya.modulify.website" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="work-featured-body">
+            <span class="work-cat">Featured Live · Retro Y2K / Web Design &amp; Dev</span>
+            <h3>Arsip Digital Vol. 15</h3>
+            <p>
+              Website penggemar &amp; arsip digital pribadi bertema retro 90-an/Y2K untuk mendokumentasikan lore JKT48, panduan fanchant, editan fancam, dan Oshi Corner <strong>Freya Jayawardana</strong>.
+            </p>
+
+            <ul class="feature-highlights">
+              <li><span><strong>Window Win98</strong> kolapsibel (<code>lore_jkt48.exe</code>, <code>editing_studio.exe</code>)</span></li>
+              <li><span><strong>Oshi-Amp 48</strong> visual player &amp; playlist <code>favorit.m3u</code></span></li>
+              <li><span><strong>6 Memory Archive</strong> &amp; kartu SSR Freya Jayawardana</span></li>
+              <li><span><strong>Sosial Terhubung:</strong> TikTok <code>@fnation32</code> &amp; IG <code>@freyain.motion</code></span></li>
+            </ul>
+
+            <div class="work-tags" style="padding-top: 0;">
+              <span class="tag">Retro Y2K</span>
+              <span class="tag">Pixel-Zine UI</span>
+              <span class="tag">Interactive</span>
+              <span class="tag">JKT48 Archive</span>
+            </div>
+
+            <div class="work-featured-actions">
+              <a href="https://fans-freya.modulify.website/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-stop-modal>
+                <span>Kunjungi Website</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+              <button type="button" class="btn btn-outline">Detail &amp; Isi Web</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="works-grid" id="worksGrid">
+          <!-- Preview Card 1 -->
+          <article class="work-card reveal" data-category="web-design" data-work="0" tabindex="0" role="button" aria-label="Preview Dark Studio Landing Page">
+            <div class="work-media">
+              <span class="work-status">Coming Soon · 01</span>
+              <img src="assets/mockup_web.jpg" alt="Mockup konsep website dark-mode modern pada laptop dengan aksen amber" loading="lazy" />
+              <div class="work-overlay">
+                <span class="work-view-pill">Lihat Preview</span>
+              </div>
+            </div>
+            <div class="work-body">
+              <span class="work-cat">Web Design · Konsep</span>
+              <h3>Dark Studio Landing</h3>
+              <p>Eksplorasi landing page gelap dengan kontras tinggi, grid geometris rapi, dan aksen amber yang berani.</p>
+              <div class="work-tags">
+                <span class="tag">Web Design</span>
+                <span class="tag">HTML/CSS</span>
+                <span class="tag">In Progress</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Preview Card 2 -->
+          <article class="work-card reveal reveal-delay-1" data-category="ui-design" data-work="1" tabindex="0" role="button" aria-label="Preview Responsive UI Kit Mobile">
+            <div class="work-media">
+              <span class="work-status">Coming Soon · 02</span>
+              <img src="assets/mockup_ui.jpg" alt="Mockup isometrik tiga smartphone menampilkan UI kit responsif modern" loading="lazy" />
+              <div class="work-overlay">
+                <span class="work-view-pill">Lihat Preview</span>
+              </div>
+            </div>
+            <div class="work-body">
+              <span class="work-cat">UI Design · Eksplorasi</span>
+              <h3>Minimalist UI Kit</h3>
+              <p>Sistem komponen mobile &amp; web dengan kombinasi light/dark card yang bersih, intuitif, dan siap dipakai.</p>
+              <div class="work-tags">
+                <span class="tag">UI/UX</span>
+                <span class="tag">Components</span>
+                <span class="tag">In Progress</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Preview Card 3 -->
+          <article class="work-card reveal reveal-delay-2" data-category="web-dev" data-work="2" tabindex="0" role="button" aria-label="Preview Creative Dev Playground">
+            <div class="work-media">
+              <span class="work-status">Coming Soon · 03</span>
+              <img src="assets/mockup_dev.jpg" alt="Mockup browser window kolase editorial creative developer dengan kartu kertas kusut" loading="lazy" />
+              <div class="work-overlay">
+                <span class="work-view-pill">Lihat Preview</span>
+              </div>
+            </div>
+            <div class="work-body">
+              <span class="work-cat">Web Development · Lab</span>
+              <h3>Creative Dev Lab</h3>
+              <p>Eksperimen kode interaktif bergaya kolase kertas dengan animasi halus, tipografi tegas, dan layout responsif.</p>
+              <div class="work-tags">
+                <span class="tag">JavaScript</span>
+                <span class="tag">Animation</span>
+                <span class="tag">In Progress</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         LET'S CONNECT — Slide "THANK YOU" Finale
+         ================================================================= -->
+    <section class="connect-section" id="kontak">
+      <svg class="doodle doodle-draw parallax" data-speed="0.025" style="top: 18%; left: 10%; width: 78px;" viewBox="0 0 90 36" fill="none" aria-hidden="true">
+        <path d="M5 24 C18 4, 28 34, 42 14 C56 -2, 66 32, 85 10" stroke="#f5a623" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <svg class="doodle doodle-draw parallax" data-speed="-0.025" style="top: 22%; right: 11%; width: 70px;" viewBox="0 0 80 34" fill="none" aria-hidden="true">
+        <path d="M4 16 C18 32, 30 2, 44 20 C58 34, 68 8, 76 14" stroke="#f5a623" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>
+
+      <div class="container reveal">
+        <div class="heading-lockup connect-lockup">
+          <h2 class="display-title">LET'S CONNECT</h2>
+          <span class="script-overlay">Yuk, ngobrol!</span>
+        </div>
+
+        <p class="connect-sub">Punya ide menarik atau ingin berkolaborasi? Yuk, ngobrol!</p>
+
+        <button type="button" class="btn btn-pill-dark magnetic" data-open-contact>
+          Contact Me
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       TORN WHITE CRUMPLED FOOTER BAR (Echoing reference THANK YOU strip)
+       ================================================================= -->
+  <footer class="torn-footer">
+    <div class="container footer-inner">
+      <div class="footer-contacts">
+        <!-- Edit email / username Instagram / GitHub sesuai milikmu -->
+        <a href="mailto:hello@pramazaky.com" class="footer-link" id="copyEmailFooter">
+          <span class="icon-circle" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </span>
+          <span>hello@pramazaky.com</span>
+        </a>
+        <a href="#kontak" class="footer-link" data-open-contact>
+          <span class="icon-circle" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </span>
+          <span>@pramazaky</span>
+        </a>
+        <a href="#top" class="footer-link">
+          <span class="icon-circle" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+          </span>
+          <span>Ke Atas</span>
+        </a>
+      </div>
+
+      <p class="footer-copy">© Pramazaky. Designed &amp; Developed by Pramazaky.</p>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       CONTACT MODAL
+       ================================================================= -->
+  <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle" aria-hidden="true">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" data-close-modal aria-label="Tutup modal">&times;</button>
+      <h3 class="modal-title" id="contactModalTitle">LET'S CONNECT</h3>
+      <span class="script-overlay modal-script">Kirim pesan ke Pramazaky</span>
+
+      <form class="form-grid" id="contactForm">
+        <div class="field">
+          <label for="senderName">Nama Kamu</label>
+          <input type="text" id="senderName" name="name" placeholder="Contoh: Raka" required />
+        </div>
+        <div class="field">
+          <label for="senderEmail">Email</label>
+          <input type="email" id="senderEmail" name="email" placeholder="nama@email.com" required />
+        </div>
+        <div class="field">
+          <label for="senderTopic">Topik / Kebutuhan</label>
+          <select id="senderTopic" name="topic">
+            <option value="Web Design">Web Design</option>
+            <option value="Web Development">Web Development</option>
+            <option value="UI Design">UI Design</option>
+            <option value="Kolaborasi Proyek">Kolaborasi Proyek</option>
+            <option value="Ngobrol Santai">Ngobrol Santai</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="senderMessage">Ceritain idemu</label>
+          <textarea id="senderMessage" name="message" placeholder="Halo Pramazaky, gue punya ide website seru nih..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.25rem;">
+          Kirim Pesan ✦
+        </button>
+      </form>
+
+      <div class="contact-quick-copy">
+        <span>Atau salin email langsung: <strong>hello@pramazaky.com</strong></span>
+        <button type="button" class="copy-btn" id="copyEmailBtn">Salin Email</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       SERVICE DETAIL MODAL
+       ================================================================= -->
+  <div class="modal-backdrop" id="serviceModal" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle" aria-hidden="true">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" data-close-modal aria-label="Tutup modal">&times;</button>
+      <span class="micro-label" id="serviceModalIndex" style="color: var(--amber);">01 / LAYANAN</span>
+      <h3 class="modal-title" id="serviceModalTitle" style="margin-top: 0.35rem;">Web Design</h3>
+      <span class="script-overlay modal-script" id="serviceModalScript">Detail Layanan</span>
+      <p id="serviceModalDesc" style="color: #d6d6d0; font-size: 0.98rem;"></p>
+      <ul class="deliverable-list" id="serviceModalList"></ul>
+      <button type="button" class="btn btn-primary" id="serviceModalCta" style="width: 100%;">
+        Diskusikan Proyek Ini ↗
+      </button>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       PROJECT PREVIEW MODAL
+       ================================================================= -->
+  <div class="modal-backdrop" id="workModal" role="dialog" aria-modal="true" aria-labelledby="workModalTitle" aria-hidden="true">
+    <div class="modal-panel modal-panel--wide">
+      <button type="button" class="modal-close" data-close-modal aria-label="Tutup preview">&times;</button>
+      <div class="preview-modal-media">
+        <img id="workModalImg" src="" alt="" />
+      </div>
+      <div class="preview-modal-body">
+        <span class="micro-label" id="workModalCat" style="color: var(--amber);"></span>
+        <h3 class="modal-title" id="workModalTitle" style="margin-top: 0.35rem; margin-bottom: 0.65rem;"></h3>
+        <p id="workModalDesc" style="color: #d6d6d0; font-size: 0.96rem; margin-bottom: 1rem;"></p>
+        <div id="workModalExtra"></div>
+        <div class="work-tags" id="workModalTags" style="margin-bottom: 1.4rem;"></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+          <a id="workModalLiveBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display: none;">
+            Kunjungi Website ↗
+          </a>
+          <button type="button" class="btn btn-primary" id="workModalCollabBtn" data-open-contact>Kolaborasi / Tanya Konsep</button>
+          <span class="micro-label" id="workModalStatus">Status: Coming Soon</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- =================================================================
+       INTERACTIONS & MOTION SCRIPT
+       ================================================================= -->
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const body = document.body;
+
+      // 1. Trigger crisp hero entrance immediately on load
+      const triggerHero = () => body.classList.add('hero-loaded');
+      if (document.readyState === 'loading') {
+        window.addEventListener('DOMContentLoaded', () => requestAnimationFrame(triggerHero));
+      } else {
+        requestAnimationFrame(triggerHero);
+      }
+
+      // 2. Scroll progress bar + sticky header + active nav highlighting
+      const scrollProgress = document.getElementById('scrollProgress');
+      const siteHeader = document.getElementById('siteHeader');
+      const navAnchors = Array.from(document.querySelectorAll('#navLinks a'));
+      const sections = navAnchors.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+      function updateOnScroll() {
+        const scrollTop = window.scrollY;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        scrollProgress.style.width = ((scrollTop / maxScroll) * 100).toFixed(2) + '%';
+        siteHeader.classList.toggle('scrolled', scrollTop > 48);
+
+        let currentId = '';
+        for (const sec of sections) {
+          const top = sec.offsetTop - 160;
+          if (scrollTop >= top) currentId = '#' + sec.id;
+        }
+        navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === currentId));
+      }
+
+      window.addEventListener('scroll', updateOnScroll, { passive: true });
+      updateOnScroll();
+
+      // 3. Mobile Drawer Toggle
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+
+      function setDrawer(open) {
+        menuToggle.classList.toggle('open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        mobileDrawer.classList.toggle('open', open);
+        mobileDrawer.setAttribute('aria-hidden', String(!open));
+        body.style.overflow = open ? 'hidden' : '';
+      }
+
+      menuToggle.addEventListener('click', () => setDrawer(!mobileDrawer.classList.contains('open')));
+      mobileDrawer.querySelectorAll('a, button').forEach(el => {
+        el.addEventListener('click', () => setDrawer(false));
+      });
+
+      // 4. IntersectionObserver for Scroll Reveals, Skill Bars & Counters
+      const revealEls = document.querySelectorAll('.reveal');
+      const skillFills = document.querySelectorAll('.skill-fill');
+      const counters = document.querySelectorAll('[data-count]');
+      const countedSet = new WeakSet();
+
+      function animateCounter(el) {
+        if (countedSet.has(el)) return;
+        countedSet.add(el);
+        const target = Number(el.dataset.count) || 0;
+        if (reducedMotion) {
+          el.textContent = String(target);
+          return;
+        }
+        const duration = 900;
+        const start = performance.now();
+        function step(now) {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = String(Math.round(target * eased));
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('in-view');
+          entry.target.querySelectorAll('[data-count]').forEach(animateCounter);
+          if (entry.target.id === 'skillsSheet' || entry.target.closest('#skills')) {
+            skillFills.forEach((bar, i) => {
+              setTimeout(() => { bar.style.width = bar.dataset.width + '%'; }, i * 85);
+            });
+          }
+          io.unobserve(entry.target);
+        });
+      }, { threshold: 0.16 });
+
+      revealEls.forEach(el => io.observe(el));
+
+      // Also observe sections for doodle SVG stroke-draw
+      document.querySelectorAll('.section, .connect-section').forEach(sec => io.observe(sec));
+
+      // 5. Desktop Cursor Spotlight + Gentle Parallax Doodles + Magnetic Buttons
+      if (!reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+        const cursorGlow = document.getElementById('cursorGlow');
+        const parallaxEls = document.querySelectorAll('.parallax');
+        let rafPending = false;
+        let mx = 0, my = 0;
+
+        window.addEventListener('pointermove', (e) => {
+          mx = e.clientX;
+          my = e.clientY;
+          body.classList.add('pointer-active');
+          if (!rafPending) {
+            rafPending = true;
+            requestAnimationFrame(() => {
+              cursorGlow.style.left = mx + 'px';
+              cursorGlow.style.top = my + 'px';
+              const cx = mx - window.innerWidth / 2;
+              const cy = my - window.innerHeight / 2;
+              parallaxEls.forEach(el => {
+                const s = parseFloat(el.dataset.speed || '0.02');
+                el.style.transform = `translate3d(${(cx * s).toFixed(1)}px, ${(cy * s).toFixed(1)}px, 0)`;
+              });
+              rafPending = false;
+            });
+          }
+        }, { passive: true });
+
+        document.addEventListener('pointerleave', () => body.classList.remove('pointer-active'));
+
+        // Magnetic CTA hover
+        document.querySelectorAll('.magnetic').forEach(btn => {
+          btn.addEventListener('pointermove', (e) => {
+            const r = btn.getBoundingClientRect();
+            const dx = (e.clientX - (r.left + r.width / 2)) * 0.18;
+            const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
+            btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+          });
+          btn.addEventListener('pointerleave', () => {
+            btn.style.transform = '';
+          });
+        });
+
+        // 3D Tilt + amber spotlight sheen on service cards
+        document.querySelectorAll('.service-card').forEach(card => {
+          card.addEventListener('pointermove', (e) => {
+            const r = card.getBoundingClientRect();
+            const x = e.clientX - r.left;
+            const y = e.clientY - r.top;
+            card.style.setProperty('--mx', x + 'px');
+            card.style.setProperty('--my', y + 'px');
+            const rx = ((y / r.height) - 0.5) * -7;
+            const ry = ((x / r.width) - 0.5) * 7;
+            card.style.transform = `perspective(700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+          });
+          card.addEventListener('pointerleave', () => {
+            card.style.transform = '';
+          });
+        });
+      }
+
+      // 6. Interactive Skills Sheet Tool Notes
+      const toolNoteBox = document.getElementById('toolNoteBox');
+      document.querySelectorAll('[data-tool-note]').forEach(btn => {
+        const showNote = () => {
+          toolNoteBox.innerHTML = '✦ ' + btn.dataset.toolNote;
+        };
+        btn.addEventListener('mouseenter', showNote);
+        btn.addEventListener('focus', showNote);
+        btn.addEventListener('click', showNote);
+      });
+
+      // 7. Selected Works Filter Tabs (supports both Featured Live Card & grid cards)
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const workCards = document.querySelectorAll('.work-card');
+      const featuredWork = document.getElementById('featuredWork');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.dataset.filter;
+          if (featuredWork) {
+            const cats = (featuredWork.dataset.category || '').split(' ');
+            featuredWork.classList.toggle('hidden', filter !== 'all' && !cats.includes(filter));
+          }
+          workCards.forEach(card => {
+            const match = filter === 'all' || card.dataset.category === filter;
+            card.classList.toggle('hidden', !match);
+          });
+        });
+      });
+
+      // Prevent external buttons inside cards from triggering preview modal
+      document.querySelectorAll('[data-stop-modal]').forEach(el => {
+        el.addEventListener('click', (e) => e.stopPropagation());
+      });
+
+      // 8. Toast helper + celebratory sparks
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+      }
+
+      function burstSparks(x, y) {
+        if (reducedMotion) return;
+        const colors = ['#f5a623', '#ffc04d', '#f4f4f0', '#ff6d3f'];
+        for (let i = 0; i < 16; i++) {
+          const s = document.createElement('span');
+          s.className = 'spark';
+          s.style.left = x + 'px';
+          s.style.top = y + 'px';
+          s.style.background = colors[i % colors.length];
+          document.body.appendChild(s);
+          const angle = (Math.PI * 2 * i) / 16 + Math.random() * 0.25;
+          const dist = 50 + Math.random() * 75;
+          s.animate([
+            { transform: 'translate(0,0) scale(1) rotate(0deg)', opacity: 1 },
+            { transform: `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px) scale(0.2) rotate(${Math.random() * 240}deg)`, opacity: 0 }
+          ], { duration: 750, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }).onfinish = () => s.remove();
+        }
+      }
+
+      // 9. Modal Management (Contact, Services, Work Preview)
+      const contactModal = document.getElementById('contactModal');
+      const serviceModal = document.getElementById('serviceModal');
+      const workModal = document.getElementById('workModal');
+      const allModals = [contactModal, serviceModal, workModal];
+
+      function closeAllModals() {
+        allModals.forEach(m => {
+          m.classList.remove('open');
+          m.setAttribute('aria-hidden', 'true');
+        });
+        body.style.overflow = '';
+      }
+
+      function openModal(modal) {
+        closeAllModals();
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        body.style.overflow = 'hidden';
+      }
+
+      document.querySelectorAll('[data-open-contact]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          openModal(contactModal);
+        });
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', closeAllModals);
+      });
+
+      allModals.forEach(modal => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeAllModals();
+        });
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeAllModals();
+          setDrawer(false);
+        }
+      });
+
+      // Service Detail Data
+      const serviceData = {
+        'web-design': {
+          index: '01 / LAYANAN',
+          title: 'Web Design',
+          script: 'Modern & Memorable',
+          desc: 'Mendesain tampilan website yang modern, menarik, dan mudah digunakan — mulai dari konsep visual, tipografi, hingga komposisi layout yang punya karakter.',
+          items: [
+            'Desain landing page & website portofolio modern',
+            'Konsep visual dengan identitas warna & tipografi khas',
+            'Layout fokus kenyamanan baca & navigasi yang jelas',
+            'Prototype interaktif sebelum masuk tahap coding'
+          ],
+          topic: 'Web Design'
+        },
+        'web-dev': {
+          index: '02 / LAYANAN',
+          title: 'Web Development',
+          script: 'Responsive & Smooth',
+          desc: 'Membangun website responsif untuk desktop, tablet, dan smartphone dengan kode HTML, CSS, dan JavaScript yang ringan serta animasi halus.',
+          items: [
+            'Tampilan responsif untuk HP, tablet, dan desktop',
+            'Animasi scroll & efek interaksi yang halus dan ringan',
+            'Struktur kode HTML/CSS/JS yang rapi & mudah dikelola',
+            'Performa cepat dan siap dipublikasikan'
+          ],
+          topic: 'Web Development'
+        },
+        'ui-design': {
+          index: '03 / LAYANAN',
+          title: 'UI Design',
+          script: 'Clean & Intuitive',
+          desc: 'Membuat antarmuka digital yang bersih dan intuitif sehingga pengguna langsung paham cara berinteraksi tanpa kebingungan.',
+          items: [
+            'Perancangan komponen tombol, kartu, form & navigasi',
+            'Sistem spacing dan kontras warna yang nyaman di mata',
+            'Alur antarmuka (user flow) yang simpel & terstruktur',
+            'Konsistensi desain di setiap halaman'
+          ],
+          topic: 'UI Design'
+        }
+      };
+
+      const serviceModalCta = document.getElementById('serviceModalCta');
+      let selectedServiceTopic = 'Web Design';
+
+      document.querySelectorAll('.service-card').forEach(card => {
+        const trigger = () => {
+          const data = serviceData[card.dataset.service];
+          if (!data) return;
+          document.getElementById('serviceModalIndex').textContent = data.index;
+          document.getElementById('serviceModalTitle').textContent = data.title;
+          document.getElementById('serviceModalScript').textContent = data.script;
+          document.getElementById('serviceModalDesc').textContent = data.desc;
+          const list = document.getElementById('serviceModalList');
+          list.innerHTML = data.items.map(i => `<li>${i}</li>`).join('');
+          selectedServiceTopic = data.topic;
+          openModal(serviceModal);
+        };
+        card.addEventListener('click', trigger);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            trigger();
+          }
+        });
+      });
+
+      serviceModalCta.addEventListener('click', () => {
+        document.getElementById('senderTopic').value = selectedServiceTopic;
+        openModal(contactModal);
+      });
+
+      // Work Preview Data
+      const worksData = [
+        {
+          img: "assets/mockup_web.jpg",
+          cat: 'Web Design · Konsep Coming Soon',
+          title: 'Dark Studio Landing',
+          desc: 'Konsep landing page bergaya gelap elegan dengan kontras tipografi tajam, grid geometris minimalis, dan aksen tombol amber yang langsung mencuri perhatian. Saat ini masih dalam tahap pengembangan.',
+          tags: ['Web Design', 'Dark Aesthetic', 'Responsive', 'Coming Soon']
+        },
+        {
+          img: "assets/mockup_ui.jpg",
+          cat: 'UI Design · Eksplorasi Coming Soon',
+          title: 'Minimalist UI Kit',
+          desc: 'Eksplorasi desain antarmuka responsif untuk aplikasi mobile dan web yang memadukan kartu terang & gelap secara harmonis, lengkap dengan aksen visual hangat dan hirarki informasi bersih.',
+          tags: ['UI/UX Design', 'Design System', 'Mobile First', 'Coming Soon']
+        },
+        {
+          img: "assets/mockup_dev.jpg",
+          cat: 'Web Development · Creative Lab Coming Soon',
+          title: 'Creative Dev Lab',
+          desc: 'Eksperimen website editorial interaktif yang menggabungkan estetika kertas kusut, kolase tipografi bold, dan animasi JavaScript halus supaya pengalaman scrolling terasa unik.',
+          tags: ['HTML', 'CSS', 'JavaScript', 'Motion', 'Coming Soon'],
+          status: 'Status: Coming Soon',
+          liveUrl: '',
+          extraHtml: ''
+        },
+        {
+          img: "assets/mockup_freya.jpg",
+          cat: 'Featured Live Project · Retro Y2K / Pixel-Zine',
+          title: 'M Pramazaky — Arsip Digital Vol. 15',
+          desc: 'Website penggemar & arsip digital pribadi ("Wota Fers & JKT48 Specialist, Est. 2011") dengan estetika neo-brutalist Y2K / Windows 98, warna primer berani (krem, merah, kuning, biru sian), dan berbagai elemen interaktif.',
+          tags: ['Live Site', 'Retro Y2K', 'JKT48 Archive', 'Freya Jayawardana', 'Modulify'],
+          status: 'Status: Live · https://fans-freya.modulify.website/',
+          liveUrl: 'https://fans-freya.modulify.website/',
+          extraHtml: `
+            <div class="modal-sections-grid">
+              <div class="modal-mini-card">
+                <strong>01 · Player Profile &amp; Stats</strong>
+                <span>Fan ID Card LV.15 (M Pramazaky, 15 Thn), window <code>tentang_aku.txt</code>, stats Lore JKT48 (9/10), Video Editing (8/10), Fanchant (MAX).</span>
+              </div>
+              <div class="modal-mini-card">
+                <strong>02 · Spesialisasi (.exe)</strong>
+                <span>3 window kolapsibel: <code>lore_jkt48.exe</code>, <code>editing_studio.exe</code>, dan <code>event_komunitas.exe</code> lengkap dengan shortcut desktop.</span>
+              </div>
+              <div class="modal-mini-card">
+                <strong>03 · Memory Archive (06)</strong>
+                <span>Fancam &amp; Highlight Edit, Panduan Fanchant Pemula, Photopack &amp; Merch, Momen Teater &amp; Konser, Ulasan Setlist, Desain Grafis Idol.</span>
+              </div>
+              <div class="modal-mini-card">
+                <strong>04 · Oshi-Amp 48 &amp; Oshi Corner</strong>
+                <span>Player visual playlist <code>favorit.m3u</code> (Heavy Rotation, Rapsodi, Fortune Cookie), 3 kaset setlist (Pajama Drive, Aturan Anti Cinta, Dream Bakudan), &amp; kartu SSR <strong>Freya Jayawardana</strong>.</span>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-bottom:1.1rem;font-size:0.82rem;">
+              <a href="https://www.tiktok.com/@fnation32" target="_blank" rel="noopener noreferrer" class="copy-btn" style="text-decoration:none;">TikTok @fnation32 ↗</a>
+              <a href="https://www.instagram.com/freyain.motion/" target="_blank" rel="noopener noreferrer" class="copy-btn" style="text-decoration:none;">Instagram @freyain.motion ↗</a>
+            </div>
+          `
+        }
+      ];
+
+      function openWorkPreview(idx) {
+        const item = worksData[idx];
+        if (!item) return;
+        const imgEl = document.getElementById('workModalImg');
+        imgEl.src = item.img;
+        imgEl.alt = item.title;
+        document.getElementById('workModalCat').textContent = item.cat;
+        document.getElementById('workModalTitle').textContent = item.title;
+        document.getElementById('workModalDesc').textContent = item.desc;
+        document.getElementById('workModalExtra').innerHTML = item.extraHtml || '';
+        document.getElementById('workModalTags').innerHTML = item.tags.map(t => `<span class="tag">${t}</span>`).join('');
+        document.getElementById('workModalStatus').textContent = item.status || 'Status: Coming Soon';
+        const liveBtn = document.getElementById('workModalLiveBtn');
+        const collabBtn = document.getElementById('workModalCollabBtn');
+        if (item.liveUrl) {
+          liveBtn.href = item.liveUrl;
+          liveBtn.style.display = 'inline-flex';
+          collabBtn.className = 'btn btn-outline';
+          collabBtn.textContent = 'Tanya / Kolaborasi';
+        } else {
+          liveBtn.style.display = 'none';
+          collabBtn.className = 'btn btn-primary';
+          collabBtn.textContent = 'Kolaborasi / Tanya Konsep';
+        }
+        openModal(workModal);
+      }
+
+      document.querySelectorAll('[data-work]').forEach(card => {
+        const trigger = () => openWorkPreview(Number(card.dataset.work));
+        card.addEventListener('click', trigger);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            trigger();
+          }
+        });
+      });
+
+      // 10. Copy Email Button & Footer Click
+      function copyEmail() {
+        const email = 'hello@pramazaky.com';
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(email).then(() => showToast('📋 Email hello@pramazaky.com tersalin!')).catch(() => showToast('Email: ' + email));
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = email;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); showToast('📋 Email hello@pramazaky.com tersalin!'); }
+          catch { showToast('Email: ' + email); }
+          ta.remove();
+        }
+      }
+
+      document.getElementById('copyEmailBtn').addEventListener('click', copyEmail);
+      document.getElementById('copyEmailFooter').addEventListener('click', (e) => {
+        e.preventDefault();
+        copyEmail();
+      });
+
+      // 11. Contact Form Submit (Frontend Demo)
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('senderName').value.trim();
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        const r = submitBtn.getBoundingClientRect();
+        burstSparks(r.left + r.width / 2, r.top + r.height / 2);
+        closeAllModals();
+        e.target.reset();
+        showToast(`Makasih ${name || 'bro'}! Pesan kamu sudah siap (demo statis — hubungkan ke email/backend saat live).`);
+      });
+    })();
+  </script>
+</body>
+</html>
